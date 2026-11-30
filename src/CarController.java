@@ -17,11 +17,13 @@ public class CarController {
     private Timer timer = new Timer(delay, new TimerListener());
 
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
+    //CarView frame;
     // DONE A list of cars, modify if needed
     ArrayList<Car> cars = new ArrayList<>();
 
     private ArrayList<CarObserver> observers = new ArrayList<>();
+
+    CarFactory carFactory = new CarFactory(cars);
 
     public void addObserver(CarObserver observer) {
         observers.add(observer);
@@ -32,11 +34,14 @@ public class CarController {
     }   
 
     public void startTimer() {
-        //TODO DELETE ME
+        /*
         cars.add(new Volvo240());
         Saab95 coolSaab = new Saab95();
         coolSaab.setCoords(20, 20);
         cars.add(coolSaab);
+        */
+        carFactory.createCar("Volvo240");
+        carFactory.createCar("Saab95");
         this.timer.start();
     }
 

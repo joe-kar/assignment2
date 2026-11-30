@@ -30,7 +30,7 @@ public class ImageLoader {
         } else if (carName.equals("Saab95")) {
             return this.saabImage;
         } else {
-            return null;
+            throw new IllegalArgumentException("Unknown car type");
         }
     }
 }
