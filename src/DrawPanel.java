@@ -31,6 +31,12 @@ public class DrawPanel extends JPanel {
         this.setBackground(Color.green);
     }
 
+    public void removeCar() {
+        carTypes.remove(carTypes.size() - 1);
+        carsPos.remove(carsPos.size() - 1);
+        repaint();
+    }
+
     // This method is called each time the panel updates/refreshes/repaints itself
     // DONE: Change to suit your needs.
     @Override

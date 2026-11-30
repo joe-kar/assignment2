@@ -19,4 +19,8 @@ class CarFactory {
                 throw new IllegalArgumentException("Unknown car type");
         }
     }
+
+    public void destroyCar() {
+        cars.remove(cars.size() - 1);
+    }
 }

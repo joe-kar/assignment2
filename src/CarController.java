@@ -10,6 +10,8 @@ import java.util.ArrayList;
  */
 
 public class CarController {
+    String[] carOptions = {"Volvo240", "Saab95"};
+    int currentCar = 0;
     // The delay (ms) corresponds to 20 updates/second (hz)
     private final int delay = 50;
     // The timer is started with a listener (see below) that executes the statements
@@ -40,8 +42,6 @@ public class CarController {
         coolSaab.setCoords(20, 20);
         cars.add(coolSaab);
         */
-        carFactory.createCar("Volvo240");
-        carFactory.createCar("Saab95");
         this.timer.start();
     }
 
@@ -89,6 +89,16 @@ public class CarController {
                 count++;
             }
         }
+    }
+
+    void createCar() {
+        carFactory.createCar(carOptions[currentCar]);
+        currentCar++;
+        currentCar %= 2;
+    }
+
+    void destroyCar() {
+        carFactory.destroyCar();
     }
 
     void gas(int amount) {
