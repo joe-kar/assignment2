@@ -22,6 +22,11 @@ public class CarController {
     ArrayList<Car> cars = new ArrayList<>();
 
     public void startTimer() {
+        //TODO DELETE ME
+        cars.add(new Volvo240());
+        Saab95 coolSaab = new Saab95();
+        coolSaab.setCoords(20, 20);
+        cars.add(coolSaab);
         this.timer.start();
     }
 
