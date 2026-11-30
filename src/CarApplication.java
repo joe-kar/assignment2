@@ -11,6 +11,7 @@ void main() {
     */
 
     // Start a new view and send a reference to the controller
-    cc.frame = new CarView("CarSim 1.0", cc);
+    //cc.frame = new CarView("CarSim 1.0", cc);
+    cc.addObserver(new CarView("CarSim 1.0", cc));
     cc.startTimer();
 }

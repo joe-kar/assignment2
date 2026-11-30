@@ -13,7 +13,7 @@ import java.awt.event.ActionListener;
  * DONE: Write more actionListeners and wire the rest of the buttons
  **/
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements CarObserver {
     public static final int X = 800;
     public static final int Y = 600;
 
@@ -43,6 +43,14 @@ public class CarView extends JFrame {
     public CarView(String framename, CarController cc) {
         this.carC = cc;
         initComponents(framename);
+    }
+
+    //observer pattern
+    public void updateFrame(int x, int y, String cartype, int count) {
+        this.drawPanel.moveit(x, y, cartype, count);
+        // repaint() calls the paintComponent method of the panel
+        this.drawPanel.revalidate();
+        this.drawPanel.repaint();
     }
 
     // Sets everything in place and fits everything

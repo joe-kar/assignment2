@@ -21,6 +21,16 @@ public class CarController {
     // DONE A list of cars, modify if needed
     ArrayList<Car> cars = new ArrayList<>();
 
+    private ArrayList<CarObserver> observers = new ArrayList<>();
+
+    public void addObserver(CarObserver observer) {
+        observers.add(observer);
+    }
+
+    public void removeObserver(CarObserver observer) {
+        observers.remove(observer);
+    }   
+
     public void startTimer() {
         //TODO DELETE ME
         cars.add(new Volvo240());
@@ -62,10 +72,15 @@ public class CarController {
                 }
 
                 String cartype = car.getModelName();
+                for (CarObserver observer: observers) {
+                    observer.updateFrame(x, y, cartype, count);
+                }
+                /*
                 frame.drawPanel.moveit(x, y, cartype, count);
                 // repaint() calls the paintComponent method of the panel
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
+                */
                 count++;
             }
         }
